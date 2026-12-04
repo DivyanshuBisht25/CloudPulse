@@ -56,3 +56,30 @@
 6. Depth 8 is recorded as the best Random Forest configuration for now.
 
 **Final test partition:** Untouched. Reserved for Day 10 final evaluation.
+
+## Day 8 — Five-Model Walk-Forward Evaluation
+
+**Dataset:** ec2_cpu_utilization_77c1ca.csv
+
+**Forecast horizon:** 30 minutes (H = 6 steps × 5 minutes).
+
+**Evaluation:** Five-fold chronological walk-forward evaluation (`TimeSeriesSplit(n_splits=5, gap=H)`) on the first 85% development data only (`dev_part`).
+
+| Model | Mean MAE | Standard Deviation |
+|---|---:|---:|
+| Persistence | 15.205 | 11.497 |
+| Linear Regression | 16.211 | 7.899 |
+| Random Forest (depth 8) | 17.644 | 11.338 |
+| HistGradientBoosting | 17.685 | 10.843 |
+| Seasonal | Not evaluated | Not applicable |
+
+**Observations:**
+1. Walk-forward evaluation used five chronological folds on the first 85% development data only.
+2. The final 15% test portion remained untouched.
+3. Seasonal baseline was disabled because the dataset did not satisfy the seasonal applicability condition.
+4. Persistence achieved the lowest mean MAE of 15.205 and was the best-performing model.
+5. Linear Regression had the lowest standard deviation of 7.899, indicating the most consistent fold performance.
+6. Random Forest and HistGradientBoosting did not outperform Persistence.
+7. Results are based on five-fold walk-forward evaluation and should not be directly compared with the single holdout validation MAE values recorded on Days 6 and 7.
+
+**Final test partition:** Untouched. Reserved for Day 10 final evaluation.
