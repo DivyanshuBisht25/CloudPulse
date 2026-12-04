@@ -1,0 +1,9 @@
+file,seasonal_used,persistence,linear,forest,hgb,seasonal,best,beats_persistence
+ec2_cpu_utilization_24ae8d.csv,False,0.039,0.027,0.032,0.034,,linear,True
+ec2_cpu_utilization_53ea38.csv,True,0.058,0.05,0.047,0.048,0.063,forest,True
+ec2_cpu_utilization_5f5533.csv,False,3.757,2.099,2.998,3.093,,linear,True
+ec2_cpu_utilization_77c1ca.csv,False,15.205,16.211,17.644,17.685,,persistence,False
+ec2_cpu_utilization_825cc2.csv,False,2.774,2.97,4.322,4.723,,persistence,False
+ec2_cpu_utilization_ac20cd.csv,False,2.206,1.746,3.079,3.172,,linear,True
+ec2_cpu_utilization_c6585a.csv,False,0.036,0.032,0.032,0.032,,linear,True
+ec2_cpu_utilization_fe7f93.csv,False,5.918,5.373,6.038,6.145,,linear,True

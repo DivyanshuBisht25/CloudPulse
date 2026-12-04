@@ -83,3 +83,34 @@
 7. Results are based on five-fold walk-forward evaluation and should not be directly compared with the single holdout validation MAE values recorded on Days 6 and 7.
 
 **Final test partition:** Untouched. Reserved for Day 10 final evaluation.
+
+## Day 9 — Multi-Series Benchmark
+
+**Forecast horizon:** 30 minutes (H = 6 steps × 5 minutes).
+
+**Evaluation:** Mean MAE values across five chronological walk-forward folds (`TimeSeriesSplit(n_splits=5, gap=H)`) on the first 85% development data only (`dev_part`). Displayed values are rounded to three decimals.
+
+| Dataset | Seasonal Used | Persistence | Linear | Forest | HGB | Seasonal | Best Model | Beats Persistence |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| ec2_cpu_utilization_24ae8d.csv | False | 0.039 | 0.027 | 0.032 | 0.034 | N/A | linear | True |
+| ec2_cpu_utilization_53ea38.csv | True | 0.058 | 0.050 | 0.047 | 0.048 | 0.063 | forest | True |
+| ec2_cpu_utilization_5f5533.csv | False | 3.757 | 2.099 | 2.998 | 3.093 | N/A | linear | True |
+| ec2_cpu_utilization_77c1ca.csv | False | 15.205 | 16.211 | 17.644 | 17.685 | N/A | persistence | False |
+| ec2_cpu_utilization_825cc2.csv | False | 2.774 | 2.970 | 4.322 | 4.723 | N/A | persistence | False |
+| ec2_cpu_utilization_ac20cd.csv | False | 2.206 | 1.746 | 3.079 | 3.172 | N/A | linear | True |
+| ec2_cpu_utilization_c6585a.csv | False | 0.036 | 0.032 | 0.032 | 0.032 | N/A | linear | True |
+| ec2_cpu_utilization_fe7f93.csv | False | 5.918 | 5.373 | 6.038 | 6.145 | N/A | linear | True |
+
+**Observations:**
+1. All 8 NAB CPU datasets were successfully benchmarked.
+2. Each dataset used five chronological walk-forward folds.
+3. Every evaluation used only the first 85% development data. The final 15% test portion remained untouched.
+4. Seasonal baseline was applicable only to `ec2_cpu_utilization_53ea38.csv`.
+5. An ML model outperformed Persistence on 6 of 8 datasets (75%).
+6. Persistence remained the best model on the main series `ec2_cpu_utilization_77c1ca.csv` and on `ec2_cpu_utilization_825cc2.csv`.
+7. Linear Regression was the best model on five datasets.
+8. Random Forest was the best model on one dataset.
+9. Do not assume a single model performs best across all CPU time series.
+10. MAE values should be compared within each dataset, not directly across datasets, because their scales differ.
+
+**Final test partition:** Untouched. Reserved for Day 10 final evaluation.
