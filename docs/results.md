@@ -114,3 +114,40 @@
 10. MAE values should be compared within each dataset, not directly across datasets, because their scales differ.
 
 **Final test partition:** Untouched. Reserved for Day 10 final evaluation.
+
+## Day 10 — Final Test Evaluation and Retrospective Anomalies
+
+**Dataset:** `ec2_cpu_utilization_77c1ca.csv`
+
+**Model selected:** Linear Regression
+
+**Selection method:** Five-fold walk-forward evaluation on the first 85% development data. Linear Regression was selected as the best candidate among the three ML models: Linear Regression, Random Forest, and HistGradientBoosting.
+
+**Model Selection Note:** Persistence had the lowest overall mean MAE in the Day 8 walk-forward comparison, while the Day 10 evaluation selected Linear Regression as the best ML candidate (`CANDIDATES`). Persistence was retained as a comparison baseline.
+
+### Final Test Metrics
+
+| Metric | Persistence | Linear Regression |
+|---|---:|---:|
+| MAE | 17.791349917081263 | 17.440838093710752 |
+| RMSE | 36.758555181050596 | 26.907762168198797 |
+| R2 | -0.904743545766181 | -0.0206452195524216 |
+
+### Anomaly Detection Results
+
+- **Anomaly threshold:** 39.75
+- **Flagged observations:** 58
+- **Total test observations:** 603
+- **Percentage flagged:** approximately 9.6%
+
+### Observations
+1. The final 15% test portion was evaluated only once.
+2. Model selection used walk-forward results from the first 85% development data.
+3. The selected model was fitted on training data only.
+4. The anomaly threshold was calculated using validation errors only.
+5. Linear Regression outperformed Persistence on final test MAE and RMSE.
+6. Linear Regression MAE improvement over Persistence was approximately 2.0%.
+7. Linear Regression RMSE improvement over Persistence was approximately 26.8%.
+8. Both R2 values were negative: Linear Regression was better than Persistence (`-0.0206` vs `-0.9047`) but still had negative R2.
+9. 58 of 603 test observations exceeded the anomaly threshold.
+10. These flags are retrospective because they require actual observations to calculate forecasting errors; they are not live alerts.
