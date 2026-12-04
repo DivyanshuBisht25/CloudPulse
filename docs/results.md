@@ -28,3 +28,31 @@
 - These are validation results, not final test results.
 
 **Final test partition:** Untouched. Reserved for Day 10 final evaluation.
+
+## Day 7 — Random Forest Evaluation
+
+**Dataset:** ec2_cpu_utilization_77c1ca.csv
+
+**Forecast horizon:** 30 minutes (H = 6 steps × 5 minutes).
+
+**Evaluation:** Day 7 validation partition only (`n_estimators=100`, `min_samples_leaf=5`, `random_state=42`).
+
+| Max Depth | Training MAE | Validation MAE |
+|---:|---:|---:|
+| 4 | 17.031 | 8.771 |
+| 8 | 14.139 | 8.593 |
+| 12 | 12.453 | 8.771 |
+
+**Observations:**
+1. Random Forest with `max_depth=8` achieved the lowest validation MAE of 8.593.
+2. Depth 4 and depth 12 both achieved validation MAE of 8.771.
+3. Increasing depth reduced training MAE, but did not improve validation MAE beyond depth 8.
+4. Training MAE was higher than validation MAE for all three configurations; the validation period may be easier to predict, and no definite overfitting is claimed from these results alone.
+5. Comparison against Day 6 validation MAE:
+   - Persistence: 5.188
+   - Linear Regression: 9.527
+   - Random Forest (`max_depth=8`): 8.593
+   Persistence remains the best model by validation MAE.
+6. Depth 8 is recorded as the best Random Forest configuration for now.
+
+**Final test partition:** Untouched. Reserved for Day 10 final evaluation.
