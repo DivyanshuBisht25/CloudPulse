@@ -180,3 +180,23 @@
 8. Honest performance comparison:
    - The selected ML model outperformed Persistence on final test MAE on 6 of 8 datasets (`24ae8d`, `53ea38`, `5f5533`, `77c1ca`, `825cc2`, and `fe7f93`).
    - Persistence achieved lower final test MAE on `ec2_cpu_utilization_ac20cd.csv` (`1.6999` vs `3.3684`, and also lower RMSE `6.9763` vs `7.7992` and higher R2 `0.9371` vs `0.9214`) and on `ec2_cpu_utilization_c6585a.csv` (`0.0306` vs `0.0337`, though `hgb` had lower RMSE `0.0890` vs `0.1202`).
+
+## Day 11 — Retrospective Anomaly Comparison with NAB Labels
+
+**Dataset:** `ec2_cpu_utilization_77c1ca.csv`
+
+### Findings
+- **Retrospective anomaly threshold:** 39.75 (approximately; exact saved threshold is 39.7501).
+- **Flagged test observations:** 58.
+- **Total test observations:** 603.
+- **Percentage flagged:** approximately 9.6%.
+- **NAB label key:** `realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv` (exists).
+- **Total labelled anomaly windows in the full dataset:** 1.
+- **Test period:** `2014-04-14 12:10:00` to `2014-04-16 14:20:00`.
+- **Labelled windows overlapping the test period:** 0.
+- **Labelled windows hit by retrospective flags:** 0.
+
+### Interpretation
+- The single NAB-labelled anomaly window was outside the final test period. Therefore, no labelled anomaly windows were available for comparison in the test period.
+- Anomaly recall or accuracy is **not** claimed to be zero; these metrics cannot be evaluated when there are zero labelled windows in the test period.
+- The 58 flagged observations are retrospective flags based on actual forecasting errors, not live alerts.
