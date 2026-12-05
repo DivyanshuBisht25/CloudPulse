@@ -151,3 +151,32 @@
 8. Both R2 values were negative: Linear Regression was better than Persistence (`-0.0206` vs `-0.9047`) but still had negative R2.
 9. 58 of 603 test observations exceeded the anomaly threshold.
 10. These flags are retrospective because they require actual observations to calculate forecasting errors; they are not live alerts.
+
+## Day 10 — Final Evaluation Across Eight NAB Datasets
+
+**Forecast horizon:** 30 minutes (H = 6 steps × 5 minutes).
+
+**Evaluation:** Single final evaluation on each dataset's untouched final 15% test partition (`603` test observations per dataset). Values in the table are rounded to four decimals from the saved `models/<series>_metrics.json` and `models/<series>_test_predictions.csv` artifacts.
+
+| Dataset | Selected ML Model | Persistence MAE | Selected Model MAE | Persistence RMSE | Selected Model RMSE | Persistence R2 | Selected Model R2 | Anomaly Threshold | Flagged / Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ec2_cpu_utilization_24ae8d.csv | linear | 0.0489 | 0.0316 | 0.1824 | 0.1286 | -1.0087 | 0.0016 | 0.2746 | 4 / 603 |
+| ec2_cpu_utilization_53ea38.csv | forest | 0.0537 | 0.0418 | 0.0848 | 0.0644 | 0.2182 | 0.5495 | 0.1746 | 3 / 603 |
+| ec2_cpu_utilization_5f5533.csv | linear | 1.1348 | 1.0362 | 1.4521 | 1.2550 | -1.2563 | -0.6853 | 7.1979 | 0 / 603 |
+| ec2_cpu_utilization_77c1ca.csv | linear | 17.7913 | 17.4408 | 36.7586 | 26.9078 | -0.9047 | -0.0206 | 39.7501 | 58 / 603 |
+| ec2_cpu_utilization_825cc2.csv | linear | 2.2157 | 1.9844 | 3.0039 | 2.6853 | -0.0852 | 0.1328 | 6.7516 | 17 / 603 |
+| ec2_cpu_utilization_ac20cd.csv | linear | 1.6999 | 3.3684 | 6.9763 | 7.7992 | 0.9371 | 0.9214 | 5.2463 | 30 / 603 |
+| ec2_cpu_utilization_c6585a.csv | hgb | 0.0306 | 0.0337 | 0.1202 | 0.0890 | -0.9479 | -0.0681 | 0.2670 | 2 / 603 |
+| ec2_cpu_utilization_fe7f93.csv | linear | 6.5588 | 5.2360 | 17.5907 | 12.8441 | -0.9580 | -0.0439 | 40.8261 | 22 / 603 |
+
+### Observations
+1. All eight datasets received their final evaluation, with all 24 output files (`.joblib`, `_metrics.json`, and `_test_predictions.csv`) verified in `models/`.
+2. Each final 15% test portion (`603` observations) was evaluated once.
+3. Model selection used five-fold walk-forward results from the first 85% development data only (`linear` selected on 6 series, `forest` on 1, `hgb` on 1).
+4. Selected models were fitted on their respective training portions only.
+5. Anomaly thresholds were calculated using validation errors only (`mean + 3.0 * std`).
+6. Persistence was retained as the baseline comparison on every dataset.
+7. Anomaly flags are retrospective and require actual observations to compute forecasting errors; they are not live alerts.
+8. Honest performance comparison:
+   - The selected ML model outperformed Persistence on final test MAE on 6 of 8 datasets (`24ae8d`, `53ea38`, `5f5533`, `77c1ca`, `825cc2`, and `fe7f93`).
+   - Persistence achieved lower final test MAE on `ec2_cpu_utilization_ac20cd.csv` (`1.6999` vs `3.3684`, and also lower RMSE `6.9763` vs `7.7992` and higher R2 `0.9371` vs `0.9214`) and on `ec2_cpu_utilization_c6585a.csv` (`0.0306` vs `0.0337`, though `hgb` had lower RMSE `0.0890` vs `0.1202`).
