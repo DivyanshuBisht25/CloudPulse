@@ -3,7 +3,6 @@ import sys
 
 import pandas as pd
 
-
 if len(sys.argv) != 2:
     raise SystemExit(
         "Usage: python -m scripts.anomaly_labels <dataset_name_without_csv>"

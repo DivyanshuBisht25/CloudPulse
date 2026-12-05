@@ -5,7 +5,6 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from src.data.loader import load_and_clean
 from src.features.features import make_features, split
 
-
 train, val, _ = split(
     make_features(
         load_and_clean("data/sample/ec2_cpu_utilization_77c1ca.csv")

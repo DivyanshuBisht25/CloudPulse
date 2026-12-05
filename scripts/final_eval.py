@@ -10,7 +10,6 @@ from src.models.anomaly import flag, threshold
 from src.models.evaluate import score, walk_forward
 from src.models.registry import CANDIDATES, feature_cols, make_model
 
-
 if len(sys.argv) != 2:
     raise SystemExit(
         "Usage: python -m scripts.final_eval <dataset_name_without_csv>"

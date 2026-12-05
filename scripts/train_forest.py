@@ -1,5 +1,6 @@
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
+
 from src.data.loader import load_and_clean
 from src.features.features import make_features, split
 

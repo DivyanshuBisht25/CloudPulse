@@ -200,3 +200,24 @@
 - The single NAB-labelled anomaly window was outside the final test period. Therefore, no labelled anomaly windows were available for comparison in the test period.
 - Anomaly recall or accuracy is **not** claimed to be zero; these metrics cannot be evaluated when there are zero labelled windows in the test period.
 - The 58 flagged observations are retrospective flags based on actual forecasting errors, not live alerts.
+
+## Day 12 — Prediction and Advisory Recommendations
+
+### Implementation Details
+1. Implemented `predict_latest()` in `src/models/predict.py`.
+2. The function loads the existing saved model from a Joblib bundle.
+3. It uses the existing `make_features()` function without generating a forecasting target.
+4. It makes a 30-minute-ahead CPU prediction using the newest valid feature row.
+5. It checks that the prediction is finite.
+6. It raises a `ValueError` when insufficient feature data is available.
+7. Implemented `recommend()` in `src/models/recommend.py`.
+8. **HIGH** recommendation: current or forecast CPU usage is at least 70%.
+9. **LOW** recommendation: both current and forecast CPU usage are below 20%.
+10. **NORMAL** recommendation: all other cases.
+11. Recommendations are advisory only. The system does not automatically resize AWS resources.
+
+### Verification Results
+- `pytest -q`: 8 passed.
+- `ruff check src tests scripts app`: All checks passed.
+- Existing model files and final test predictions were not modified.
+- No AWS resources were created or modified.

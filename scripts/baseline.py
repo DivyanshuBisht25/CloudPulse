@@ -3,7 +3,6 @@ from sklearn.metrics import mean_absolute_error
 from src.data.loader import load_and_clean
 from src.features.features import H, to_grid
 
-
 s = to_grid(load_and_clean("data/sample/ec2_cpu_utilization_77c1ca.csv"))
 d = s.to_frame("value")
 d["target"] = s.shift(-H)

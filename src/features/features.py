@@ -1,4 +1,3 @@
-import pandas as pd
 
 H = 6   # 6 steps x 5 minutes = 30 minutes ahead
 

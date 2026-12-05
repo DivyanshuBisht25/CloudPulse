@@ -9,7 +9,6 @@ from src.features.features import (
 from src.models.evaluate import walk_forward
 from src.models.registry import seasonal_pred
 
-
 F = "data/sample/ec2_cpu_utilization_77c1ca.csv"
 
 

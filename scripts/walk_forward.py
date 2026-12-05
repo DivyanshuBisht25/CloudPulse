@@ -1,4 +1,5 @@
 import sys
+
 import pandas as pd
 
 from src.data.loader import load_and_clean
@@ -9,7 +10,6 @@ from src.features.features import (
 )
 from src.models.evaluate import walk_forward
 from src.models.registry import seasonal_applicable
-
 
 if len(sys.argv) != 2:
     raise SystemExit(
