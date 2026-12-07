@@ -1,0 +1,15 @@
+.venv
+.env
+.aws
+data/raw
+__pycache__
+.git
+.pytest_cache
+.ruff_cache
+infra
+*.tfstate
+*.tfstate.*
+docs/plots
+*.lnk
+cloudpulse_predictions_preview.csv
+streamlit_app_day15_backup.py
