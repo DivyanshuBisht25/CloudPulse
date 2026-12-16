@@ -221,3 +221,26 @@
 - `ruff check src tests scripts app`: All checks passed.
 - Existing model files and final test predictions were not modified.
 - No AWS resources were created or modified.
+
+## Day 22 — AWS Data Integration and Demo Evaluation
+
+**Dataset:** `data/sample/aws_run.csv` (collected December 16, 2026 from `cloudpulse-load` EC2 instance in `ap-south-1`; AWS infrastructure destroyed after collection).
+
+**Data validation:**
+- **Raw / cleaned rows:** 32 observations (0 nulls, 0 duplicate timestamps, strictly monotonic increasing).
+- **Columns:** `timestamp, value`.
+- **Timestamp span:** `2026-12-16 11:11:00` to `2026-12-16 13:46:00` (5-minute intervals, 2h 35m).
+- **CPU value range:** `0.2267%` to `44.1559%` (all within `[0, 100]`).
+
+**Evaluation (`python -m scripts.aws_demo_eval`):**
+- **Pre-trained model bundle:** `models/ec2_cpu_utilization_77c1ca.joblib` (`linear`, trained on NAB `ec2_cpu_utilization_77c1ca.csv`; not retrained on AWS data).
+- **Evaluation rows after lag/target windowing (`lag_12` + `H = 6`):** 14 rows (`2026-12-16 12:10:00` to `2026-12-16 13:15:00`).
+
+| Model | MAE | RMSE | R2 |
+|---|---:|---:|---:|
+| Persistence | 12.8420 | 16.9046 | -0.5075 |
+| Linear Regression (pre-trained NAB) | 12.5838 | 13.8095 | -0.0060 |
+
+**Limitations:**
+- 32 raw observations (14 evaluation rows after 12-step lag and 6-step horizon shifts) is too small for train/validation/test splitting or statistically reliable model performance claims.
+- Results serve only as an end-to-end demonstration of the pre-trained NAB model on real AWS-collected EC2 CPU data.

@@ -770,10 +770,11 @@ if df.empty or not {"timestamp", "value"}.issubset(df.columns):
     st.stop()
 
 if source_used == AWS_SOURCE:
+    collected_date = df["timestamp"].min().strftime("%Y-%m-%d")
     st.info(
-        "AWS Run (small demo): a small CPU-only demonstration. The forecasting model "
-        f"(`{series}`) was trained on NAB data and has not been separately validated "
-        "on this AWS data."
+        f"AWS Run (small demo): {len(df)} CPU observations collected on "
+        f"{collected_date}. The forecasting model (`{series}`) was trained on "
+        "NAB data and has not been separately validated on this small AWS sample."
     )
 
 try:
