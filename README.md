@@ -44,6 +44,7 @@ CloudPulse provides advisory recommendations only. It does not automatically mod
 - [Core ML Architecture](#core-ml-architecture)
 - [Model Intelligence View](#model-intelligence-view)
 - [AWS Data Collection Architecture](#aws-data-collection-architecture)
+  - [AWS Experiment Evidence and Reproducibility](#aws-experiment-evidence-and-reproducibility)
 - [Model Evaluation Results](#model-evaluation-results)
 - [Datasets & Attribution](#datasets--attribution)
 - [Local Setup & Execution](#local-setup--execution)
@@ -211,6 +212,27 @@ flowchart LR
 - **Public IPv4 Discrepancy:** Although `infra/main.tf` specifies `associate_public_ip_address = false`, the `terraform destroy` state refresh showed an assigned public IPv4 address on `aws_instance.load` because `subnet_id` was omitted and the default subnet had auto-assign public IPv4 enabled. See [docs/aws_cleanup.md](docs/aws_cleanup.md) for full details and billing verification.
 
 ---
+
+
+### AWS Experiment Evidence and Reproducibility
+
+The AWS integration was tested through an actual, one-time deployment on December 16, 2026. The implementation, collected data, evaluation script and cleanup records are available in this repository.
+
+**Implementation and data evidence:**
+
+- **Infrastructure:** [`infra/main.tf`](infra/main.tf) ? Terraform configuration for the 10 AWS-managed resources in `ap-south-1`.
+- **EC2 workload:** [`infra/user_data.sh`](infra/user_data.sh) ? Defines the controlled CPU workload and automatic shutdown safeguard.
+- **Metric collector:** [`src/cloud/collector.py`](src/cloud/collector.py) ? Retrieves EC2 `CPUUtilization` metrics from CloudWatch at five-minute intervals and writes non-empty CSV data to S3.
+- **Collected AWS data:** [`data/sample/aws_run.csv`](data/sample/aws_run.csv) ? Contains 32 actual timestamped CPU observations collected from the EC2 experiment.
+- **ML integration:** [`scripts/aws_demo_eval.py`](scripts/aws_demo_eval.py) ? Evaluates the downloaded AWS data using an existing NAB-trained Linear Regression model against the Persistence baseline.
+- **Evaluation results:** The 32 observations produced 14 evaluation rows after feature and forecast-window preparation. Persistence MAE was `12.8420`, while Linear Regression MAE was `12.5838`. This is a small integration demonstration, not statistically reliable model benchmarking.
+- **Cleanup verification:** [`docs/aws_cleanup.md`](docs/aws_cleanup.md) ? Documents the successful destruction of all 10 Terraform-managed resources on the same day and the post-destruction resource checks.
+
+**AWS data flow:**
+
+EC2 generated CPU workload ? CloudWatch collected CPU metrics ? EventBridge triggered Lambda ? Lambda stored `aws_run.csv` in S3 ? CSV downloaded into CloudPulse ? ML evaluation.
+
+**Important:** This was a one-time AWS experiment, not a continuously running monitoring service. The collected CSV is preserved locally, and the dashboard does not require active AWS resources to operate.
 
 ## Model Evaluation Results
 
