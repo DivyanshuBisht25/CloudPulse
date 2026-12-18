@@ -209,7 +209,7 @@ flowchart LR
 ```
 
 - **One-Time Experiment (Not Continuous Monitoring):** On **December 16, 2026**, 10 Terraform-managed AWS resources were provisioned in `ap-south-1` (`infra/main.tf`), used to collect **32 CPU observations** into `data/sample/aws_run.csv`, and **destroyed on the same day** (`terraform destroy`). There is no live AWS-to-Streamlit connection.
-- **Public IPv4 Discrepancy:** Although `infra/main.tf` specifies `associate_public_ip_address = false`, the `terraform destroy` state refresh showed an assigned public IPv4 address on `aws_instance.load` because `subnet_id` was omitted and the default subnet had auto-assign public IPv4 enabled. See [docs/aws_cleanup.md](docs/aws_cleanup.md) for full details and billing verification.
+- **Public IPv4 Discrepancy:** Although `infra/main.tf` specifies `associate_public_ip_address = false`, the Terraform destroy state refresh showed that `aws_instance.load` had an assigned public IPv4 address. The likely cause was that `subnet_id` was omitted, allowing the instance to launch into a default subnet with automatic public IPv4 assignment enabled. See [docs/aws_cleanup.md](docs/aws_cleanup.md) for details.
 
 ---
 
@@ -230,7 +230,7 @@ The AWS integration was tested through an actual, one-time deployment on Decembe
 
 **AWS data flow:**
 
-EC2 generated CPU workload ? CloudWatch collected CPU metrics ? EventBridge triggered Lambda ? Lambda stored `aws_run.csv` in S3 ? CSV downloaded into CloudPulse ? ML evaluation.
+EC2 generates CPU workload -> CloudWatch records CPUUtilization metrics. Every five minutes, EventBridge triggers Lambda. Lambda requests CPU metrics from CloudWatch -> writes `aws_run.csv` to S3 -> the CSV is downloaded into CloudPulse -> ML evaluation.
 
 **Important:** This was a one-time AWS experiment, not a continuously running monitoring service. The collected CSV is preserved locally, and the dashboard does not require active AWS resources to operate.
 
