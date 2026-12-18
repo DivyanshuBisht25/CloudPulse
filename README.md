@@ -8,12 +8,39 @@
 
 **Live Dashboard:** [https://cloudpulse-eukqmmnybgylwx62zd4fwa.streamlit.app](https://cloudpulse-eukqmmnybgylwx62zd4fwa.streamlit.app)
 
-![CloudPulse Overview](docs/dashboard_screenshot.png)
+## Project Demo
+
+**Watch the CloudPulse dashboard walkthrough (2 minutes 51 seconds):**
+
+[![Watch the CloudPulse Demo](docs/dashboard_screenshot.png)](https://youtu.be/Id594s4fEnM)
+
+[Watch the CloudPulse Project Demo on YouTube](https://youtu.be/Id594s4fEnM)
+
+### About This Demo
+
+This video provides a walkthrough of CloudPulse and its main features.
+
+**What the video demonstrates:**
+
+1. **Overview - CPU Forecasting:** Displays CPU usage, predicts CPU utilization for the next 30 minutes and provides simple recommendations based on the predicted workload.
+
+2. **Anomaly Analysis:** Identifies unusual historical CPU behaviour by comparing actual CPU values with predicted values. These are retrospective findings, not live alerts.
+
+3. **Model Intelligence:** Compares different forecasting models, including Linear Regression, Random Forest and HistGradientBoosting, against a Persistence baseline. It displays performance measurements such as MAE, RMSE and R-squared.
+
+4. **AWS Run - Small Demo:** Demonstrates the integration of 32 actual CPU observations collected from an AWS EC2 instance using CloudWatch, EventBridge, Lambda and S3.
+
+**Important:** The AWS collection was a one-time experiment completed on December 16, 2026. All 10 Terraform-managed AWS resources were destroyed on the same day.
+
+In AWS Run mode, the Overview uses the AWS-collected CSV. Anomaly Analysis and Model Intelligence continue to use saved historical NAB test predictions and evaluation results.
+
+CloudPulse provides advisory recommendations only. It does not automatically modify or scale AWS resources.
 
 ---
 
 ## Table of Contents
 - [Key Features & Technology Stack](#key-features--technology-stack)
+- [Project Demo](#project-demo)
 - [Core ML Architecture](#core-ml-architecture)
 - [Model Intelligence View](#model-intelligence-view)
 - [AWS Data Collection Architecture](#aws-data-collection-architecture)
